@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Portfolio of Pugazhenthi M: AI and GenAI development, software development and UI/UX design, with a separate resume for each.">
+<meta name="description" content="Portfolio of Pugazhenthi M: AI-assisted video creation, video editing, visual storytelling, AI and GenAI development, software development and UI/UX design.">
 <title>Pugazhenthi M Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +36,13 @@ img { max-width: 100%; }
   --accent: #ff6b35; --accent-text: #ff8a5c; --accent-ink: #1c1917; --accent-hover: #ff8452;
   --surface: rgba(255,107,53,0.045); --surface2: rgba(255,107,53,0.1); --line: rgba(168,162,158,0.24);
   --nav-bg: rgba(21,18,16,0.84); --glow: rgba(255,107,53,0.34); --tag-bg: rgba(255,107,53,0.09); --tag-line: rgba(255,107,53,0.32);
+  color-scheme: dark;
+}
+:root[data-page="video"] {
+  --bg: #120f0d; --bg2: #0d0b09; --fg: #ffffff; --muted: #a8a29e;
+  --accent: #ff6b35; --accent-text: #ff8a5c; --accent-ink: #1c1917; --accent-hover: #ff8452;
+  --surface: rgba(255,255,255,0.05); --surface2: rgba(255,255,255,0.09); --line: rgba(168,162,158,0.22);
+  --nav-bg: rgba(18,15,13,0.84); --glow: rgba(255,107,53,0.36); --tag-bg: rgba(255,107,53,0.1); --tag-line: rgba(255,107,53,0.32);
   color-scheme: dark;
 }
 :root[data-page="resume"] {
@@ -428,6 +435,85 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding-block: 40p
   .screens .mock { width: 92px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ===== hub: four portfolio cards ===== */
+.pcards { grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: none; margin-inline: 0; }
+.pc-body h3 { font-size: 20px; }
+.pc-vis.v { background: #120f0d; }
+.pcv { position: relative; width: 78%; display: grid; gap: 9px; }
+.pcv i { display: block; height: 26px; border-radius: 7px; }
+.pcv .t1 { width: 62%; margin-left: 12%; background: #ff6b35; }
+.pcv .t2 { width: 88%; background: #ffb08a; }
+.pcv .t3 { width: 46%; margin-left: 30%; background: #a8a29e; }
+.pcv .head { position: absolute; top: -12px; bottom: -12px; left: 30%; width: 2px; background: #fff; box-shadow: 0 0 14px rgba(255,255,255,.7); transition: left .9s cubic-bezier(.2,.7,.2,1); }
+.pcard:hover .pcv .head { left: 78%; }
+@media (max-width: 1100px) { .pcards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .pcards { grid-template-columns: 1fr; } }
+
+/* ===== video editor page ===== */
+.vd-hero { padding-block: 64px 28px; }
+.vd-hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+.vd-hero-grid > * { min-width: 0; }
+.vd-kicker { display: inline-flex; align-items: center; gap: 10px; font: 500 13px var(--font-mono); letter-spacing: .06em; color: var(--accent-text); }
+.vd-kicker i { width: 9px; height: 9px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 0 4px rgba(255,59,48,.2); animation: blink 1.4s steps(2) infinite; }
+.vd-hero h1 { font-size: clamp(40px, 7vw, 80px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.03; margin-top: 18px; }
+.vd-hero h1 em { font-style: normal; background: linear-gradient(100deg, #ff6b35, #ffb08a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.vd-hero .lead { color: var(--muted); font-size: 18px; max-width: 50ch; margin-top: 20px; }
+.vd-tl { border-radius: 18px; background: #1a1613; border: 1px solid var(--line); box-shadow: 0 30px 70px -34px rgba(255,107,53,.45); overflow: hidden; }
+.vd-tl-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font: 500 12px var(--font-mono); color: var(--muted); letter-spacing: .06em; }
+.vd-tl-bar .rec { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff3b30; margin-right: 6px; }
+.vd-tc { color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.vd-tracks { position: relative; padding: 0 14px 16px 54px; }
+.vd-ruler { height: 26px; margin-bottom: 8px; background: repeating-linear-gradient(90deg, rgba(168,162,158,.45) 0 1px, transparent 1px 28px); -webkit-mask-image: linear-gradient(#000 0 40%, transparent 40%); mask-image: linear-gradient(#000 0 40%, transparent 40%); }
+.vd-track { position: relative; display: flex; align-items: center; height: 46px; margin-bottom: 8px; }
+.vd-track > b { position: absolute; left: -40px; width: 30px; font: 600 11px var(--font-mono); color: var(--muted); text-align: center; }
+.vd-lane { position: relative; flex: 1; height: 100%; border-radius: 8px; background: rgba(255,255,255,.035); }
+.vd-lane i { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; }
+.vd-lane .c1 { background: #ff6b35; } .vd-lane .c2 { background: #ffb08a; } .vd-lane .c3 { background: #f4efeb; } .vd-lane .c4 { background: #a8a29e; }
+.vd-lane.audio .wave { background: repeating-linear-gradient(90deg, rgba(255,138,92,.85) 0 3px, transparent 3px 7px); -webkit-mask-image: linear-gradient(90deg, #000, rgba(0,0,0,.45) 30%, #000 55%, rgba(0,0,0,.5) 80%, #000); mask-image: linear-gradient(90deg, #000, rgba(0,0,0,.45) 30%, #000 55%, rgba(0,0,0,.5) 80%, #000); top: 10px; bottom: 10px; border-radius: 3px; }
+.vd-playhead { position: absolute; top: 0; bottom: 6px; left: 54px; width: 2px; background: #fff; box-shadow: 0 0 14px rgba(255,255,255,.75); animation: vd-scan 9s linear infinite; }
+.vd-playhead::before { content: ""; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top: 9px solid #fff; border-bottom: 0; }
+@keyframes vd-scan { from { left: 54px; } to { left: calc(100% - 16px); } }
+.vd-film { height: 18px; margin-top: 18px; background: repeating-linear-gradient(90deg, rgba(168,162,158,.28) 0 14px, transparent 14px 28px); -webkit-mask-image: linear-gradient(#000 0 100%); border-radius: 4px; opacity: .7; }
+.vd-about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.vd-about > * { min-width: 0; }
+.vd-stmt { font: 600 clamp(26px, 3.6vw, 40px)/1.2 var(--font-display); letter-spacing: -0.02em; }
+.vd-stmt em { font-style: normal; color: var(--accent-text); }
+.vd-about p { color: var(--muted); font-size: 17px; } .vd-about p + p { margin-top: 14px; }
+.vd-tool { display: flex; align-items: center; gap: 20px; padding: 26px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); transition: transform .25s, border-color .25s; }
+.vd-tool:hover { transform: translateY(-4px); border-color: var(--accent); }
+.vd-tool > div { min-width: 0; }
+.vd-glyph { flex: none; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, #ff6b35, #c2410c); color: #fff; font: 700 24px var(--font-display); }
+.vd-tool h3 { font-size: 20px; } .vd-tool p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.vd-skill { padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+.vd-skill h3 { font-size: 16px; } .vd-skill p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.vd-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.vd-filter { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 500 14px var(--font-body); cursor: pointer; transition: all .2s; }
+.vd-filter:hover { color: var(--fg); border-color: var(--accent); }
+.vd-filter[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.vd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.vd-grid > * { min-width: 0; }
+.vd-tile { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); padding: 0; cursor: pointer; text-align: left; color: #fff; font: inherit; text-decoration: none; background: #1c1917; }
+.vd-tile .bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .5s; }
+.vd-tile:hover .bg { transform: scale(1.06); }
+.vd-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,8,7,.9), transparent 62%); }
+.vd-tile .play { position: absolute; z-index: 2; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .25s, background .25s; }
+.vd-tile .play svg { width: 22px; height: 22px; fill: #fff; margin-left: 3px; }
+.vd-tile:hover .play { background: var(--accent); transform: translate(-50%, -50%) scale(1.12); }
+.vd-tile .cat { position: absolute; z-index: 2; top: 14px; left: 14px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(10,8,7,.62); border: 1px solid rgba(255,255,255,.2); }
+.vd-tile .tc { position: absolute; z-index: 2; top: 16px; right: 16px; font: 500 11px var(--font-mono); opacity: .8; }
+.vd-tile .cap { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 16px; font: 600 16px var(--font-display); }
+.vd-tile .cap small { display: block; margin-top: 2px; font: 400 12px var(--font-body); opacity: .75; }
+.vd-bg0 { background-image: linear-gradient(135deg, #8a3a14, #1c1917); } .vd-bg1 { background-image: linear-gradient(135deg, #ff6b35, #5a1f08); }
+.vd-bg2 { background-image: linear-gradient(135deg, #2a2420, #ff8a5c); } .vd-bg3 { background-image: linear-gradient(135deg, #c2410c, #1c1917); }
+.vd-bg4 { background-image: linear-gradient(135deg, #3a2a20, #ffb08a); } .vd-bg5 { background-image: linear-gradient(135deg, #1c1917, #ff6b35); }
+.vd-proj { display: flex; flex-direction: column; gap: 14px; }
+.vd-proj h3 { font-size: 21px; } .vd-proj .tags { margin-top: auto; } .vd-proj .btn { align-self: flex-start; }
+.vd-meta { font: 500 12px var(--font-mono); letter-spacing: .04em; color: var(--accent-text); }
+@media (max-width: 1000px) { .vd-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .vd-hero-grid, .vd-about { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 600px) { .vd-grid { grid-template-columns: 1fr; } .vd-tool { padding: 20px; } .vd-hero .lead { font-size: 17px; } .vd-tracks { padding-left: 46px; } .vd-playhead { left: 46px; } @keyframes vd-scan { from { left: 46px; } to { left: calc(100% - 16px); } } }
+@media (prefers-reduced-motion: reduce) { .vd-playhead { animation: none; left: 38%; } .vd-kicker i { animation: none; } }
 </style>
 </head>
 <body>
@@ -458,6 +544,7 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding-block: 40p
       <a href="#home" data-nav="home">Home</a>
       <a href="#uiux-video" data-nav="uiux-video">UI/UX Design</a>
       <a href="#developer" data-nav="developer">AI &amp; Software</a>
+      <a href="#video-editor" data-nav="video-editor">Video Editing</a>
       <a href="#resume" data-nav="resume">Resume</a>
       <button class="cta" type="button" id="navContact">Contact</button>
     </nav>
@@ -513,8 +600,12 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding-block: 40p
           <div class="pc-vis u"><span class="pcu-chip a">Figma</span><div class="pcu-frame"></div><span class="pcu-chip b">Mobile UI</span></div>
           <div class="pc-body"><h3>UI/UX Design</h3><p>User flows, wireframes, mobile interfaces and Figma prototypes.</p><span class="pc-go">Explore Designs <svg class="i"><use href="#i-arrow"/></svg></span></div>
         </a>
+        <a class="pcard" href="#video-editor">
+          <div class="pc-vis v" aria-hidden="true"><div class="pcv"><i class="t1"></i><i class="t2"></i><i class="t3"></i><span class="head"></span></div></div>
+          <div class="pc-body"><h3>Video Editing</h3><p>Reels, short-form videos and creative edits in Premiere Pro and CapCut.</p><span class="pc-go">Explore Edits <svg class="i"><use href="#i-arrow"/></svg></span></div>
+        </a>
       </div>
-      <div class="res-row"><span>Separate resume for each profile:</span><a class="btn btn-ghost btn-sm" href="#resume-ai">AI &amp; GenAI Resume</a><a class="btn btn-ghost btn-sm" href="#resume-software">Software Resume</a><a class="btn btn-ghost btn-sm" href="#resume-uiux">UI/UX Resume</a></div>
+      <div class="res-row"><span>Separate resume for each profile:</span><a class="btn btn-ghost btn-sm" href="#resume-ai">AI &amp; GenAI Resume</a><a class="btn btn-ghost btn-sm" href="#resume-software">Software Resume</a><a class="btn btn-ghost btn-sm" href="#resume-uiux">UI/UX Resume</a><a class="btn btn-ghost btn-sm" href="#resume-video">Video Editor Resume</a></div>
     </div>
   </section>
 
@@ -712,6 +803,108 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding-block: 40p
   </div>
 </div>
 
+<!-- ================= VIDEO EDITOR ================= -->
+<div class="view" data-route="video-editor" hidden>
+  <div class="wrap">
+    <div class="vd-hero">
+      <div class="vd-hero-grid">
+        <div>
+          <span class="vd-kicker"><i></i>Video Editor | Visual Storyteller</span>
+          <h1>Telling stories, <em>one cut at a time.</em></h1>
+          <p class="lead">I edit short-form content in Adobe Premiere Pro and CapCut: clean cuts, smooth transitions, basic colour correction and Reels-style edits, with a designer's eye for consistency.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
+            <button class="btn btn-primary" type="button" data-scroll="vd-showcase">Watch the Edits <svg class="i"><use href="#i-arrow"/></svg></button>
+            <a class="btn btn-ghost" href="#resume-video">View Resume</a><a class="btn btn-ghost" href="https://www.instagram.com/pugal_.official_/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <div class="vd-tl" aria-hidden="true">
+          <div class="vd-tl-bar"><span><b class="rec"></b> SEQUENCE 01</span><span class="vd-tc">00:00:24:12</span></div>
+          <div class="vd-tracks">
+            <div class="vd-ruler"></div>
+            <div class="vd-track"><b>V2</b><div class="vd-lane"><i class="c3" style="left:6%;width:20%"></i><i class="c1" style="left:44%;width:28%"></i></div></div>
+            <div class="vd-track"><b>V1</b><div class="vd-lane"><i class="c2" style="left:0;width:30%"></i><i class="c1" style="left:31%;width:22%"></i><i class="c4" style="left:54%;width:46%"></i></div></div>
+            <div class="vd-track"><b>A1</b><div class="vd-lane audio"><i class="wave" style="left:0;width:100%"></i></div></div>
+            <span class="vd-playhead"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="vd-film" aria-hidden="true"></div>
+
+    <section id="vd-about">
+      <div class="vd-about">
+        <div><span class="eyebrow">About</span><p class="vd-stmt">Clear cuts, steady pacing and <em>consistent visuals.</em></p></div>
+        <div>
+          <p>I'm a Computer Science student (graduating 2027) with hands-on experience editing short-form content. My visual design background in Figma and Flutter UI shapes how I think about composition, consistency and storytelling.</p>
+          <p>I'm eager to join a content team, learn from feedback, and create polished, engaging videos.</p>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:28px">
+        <div class="card"><span class="eyebrow" style="margin-bottom:8px">Strength</span><h3 style="font-size:18px">Visual storytelling</h3></div>
+        <div class="card"><span class="eyebrow" style="margin-bottom:8px">Strength</span><h3 style="font-size:18px">Attention to detail</h3></div>
+        <div class="card"><span class="eyebrow" style="margin-bottom:8px">Strength</span><h3 style="font-size:18px">Learning from feedback</h3></div>
+      </div>
+    </section>
+
+    <section id="vd-tools">
+      <div class="sec-head"><span class="eyebrow">AI video creation &amp; editing toolkit</span><h2>From prompt to polished video.</h2><p>AI-assisted content creation combined with hands-on editing and visual storytelling.</p></div>
+      <div class="grid g2"><div class="vd-tool"><span class="vd-glyph">AI</span><div><h3>HeyGen · InVideo AI · Pictory · Runway</h3><p>AI-assisted video generation, script-to-video workflows and creative visual experiments.</p></div></div><div class="vd-tool"><span class="vd-glyph">De</span><div><h3>Descript · Canva</h3><p>Content preparation, visual assets and supporting edits for clear, engaging videos.</p></div></div><div class="vd-tool"><span class="vd-glyph">Pr</span><div><h3>Adobe Premiere Pro</h3><p>Timeline editing, cuts and trims, transitions and basic colour correction.</p></div></div><div class="vd-tool"><span class="vd-glyph">Cc</span><div><h3>CapCut</h3><p>Fast Reels and short-form edits for vertical video.</p></div></div></div>
+      <div class="card" style="margin-top:20px"><span class="eyebrow" style="margin-bottom:8px">AI content workflow</span><h3 style="font-size:19px">Prompt → Generate → Edit → Review</h3><p style="color:var(--muted);margin-top:8px">Use prompt engineering to guide AI tools, review generated visuals and speech, refine pacing and captions, and prepare the final video for its intended audience.</p><div class="tags" style="margin-top:14px"><span class="tag">Prompt Engineering</span><span class="tag">AI-Assisted Content Creation</span><span class="tag">Speech-to-Text</span><span class="tag">Subtitles &amp; Captions</span><span class="tag">Visual Storytelling</span></div></div>
+      <div class="grid g4" style="margin-top:20px"><div class="vd-skill"><h3>Cutting &amp; Trimming</h3><p>Tight cuts that keep the pacing moving.</p></div><div class="vd-skill"><h3>Transitions</h3><p>Smooth movement from one shot to the next.</p></div><div class="vd-skill"><h3>Basic Color Correction</h3><p>Consistent, clean colour across a sequence.</p></div><div class="vd-skill"><h3>Reels / Short-form</h3><p>Vertical, fast-paced edits made for the feed.</p></div></div>
+    </section>
+
+    <section id="vd-showcase">
+      <div class="sec-head"><span class="eyebrow">Showcase</span><h2>Reels, short-form videos and creative edits.</h2><p>Demo sample clips are included to preview the showcase layout. Replace them with your original Reels and edits before using this as a professional work portfolio.</p></div>
+      <div class="vd-filters" role="group" aria-label="Filter videos">
+        <button class="vd-filter" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="vd-filter" type="button" data-f="Reels" aria-pressed="false">Reels</button>
+        <button class="vd-filter" type="button" data-f="Short-form Videos" aria-pressed="false">Short-form Videos</button>
+        <button class="vd-filter" type="button" data-f="Creative Edits" aria-pressed="false">Creative Edits</button>
+      </div>
+      <div class="vd-grid" id="vdGrid"></div>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center"><a class="btn btn-primary" href="https://www.instagram.com/pugal_.official_/" target="_blank" rel="noopener">Watch all edits on Instagram <svg class="i"><use href="#i-arrow"/></svg></a><span style="color:var(--muted);font-size:14px">@pugal_.official_</span></div>
+    </section>
+
+    <section id="vd-design">
+      <div class="sec-head"><span class="eyebrow">Visual design background</span><h2>Design work behind the edits.</h2><p>Layout, colour and consistency from my UI/UX projects carry into how I edit.</p></div>
+      <div class="grid g2">
+        <article class="card hov vd-proj"><span class="vd-meta">Figma</span><h3>AI Career Companion &ndash; Figma Prototype</h3>
+          <ul class="checks"><li>14-screen desktop prototype for an AI career guidance product: landing, dashboard, resume analysis, learning roadmap, and more.</li><li>Consistent colour system (dark charcoal and emerald teal) with checked text contrast, and reusable cards, buttons and progress components.</li></ul>
+          <div class="tags"><span class="tag">Figma</span><span class="tag">Prototyping</span><span class="tag">Colour system</span></div>
+          <a class="btn btn-ghost btn-sm" href="https://www.figma.com/proto/QU4VBdQoVTmYSMmyVF5qJl/AI-Career-Companion?node-id=7-2&amp;t=ZGFRJv8Q5lAO7SML-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=7%3A2" target="_blank" rel="noopener">View Prototype <svg class="i"><use href="#i-arrow"/></svg></a></article>
+        <article class="card hov vd-proj"><span class="vd-meta">Flutter · Dart · Ongoing</span><h3>Flutter Food Delivery App UI</h3>
+          <ul class="checks"><li>Food ordering and delivery app UI for Android and iOS.</li><li>Key screens: Home, Food Details &amp; Add to Cart, Login &amp; Registration.</li><li>Clean layout, intuitive navigation and visual consistency across screens.</li></ul>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Mobile UI</span></div>
+          <a class="btn btn-ghost btn-sm" href="#uiux-food-app">View Case Study <svg class="i"><use href="#i-arrow"/></svg></a></article>
+      </div>
+    </section>
+
+    <section id="vd-skills">
+      <div class="sec-head"><span class="eyebrow">Skills</span><h2>What I bring to a content team.</h2></div>
+      <div class="grid g3">
+        <div class="card sk"><h3>Video Editing Tools</h3><div class="tags"><span class="tag">Adobe Premiere Pro</span><span class="tag">CapCut</span></div></div>
+        <div class="card sk"><h3>Editing Skills</h3><div class="tags"><span class="tag">Cutting &amp; Trimming</span><span class="tag">Transitions</span><span class="tag">Basic Color Correction</span><span class="tag">Reels / Short-form Editing</span></div></div>
+        <div class="card sk"><h3>Visual Design</h3><div class="tags"><span class="tag">Figma (Basic)</span><span class="tag">Wireframing</span><span class="tag">Mobile UI Layouts</span><span class="tag">User Flows</span><span class="tag">Visual Consistency</span></div></div>
+        <div class="card sk"><h3>Interests</h3><div class="tags"><span class="tag">Visual Storytelling</span><span class="tag">Interaction Design</span><span class="tag">Mobile App Design</span></div></div>
+        <div class="card sk"><h3>Technical (supporting)</h3><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SQL</span><span class="tag">Git</span></div></div>
+        <div class="card sk"><h3>Soft Skills &amp; Languages</h3><div class="tags"><span class="tag">Creativity</span><span class="tag">Communication</span><span class="tag">Team Collaboration</span><span class="tag">Attention to Detail</span><span class="tag">Problem Solving</span><span class="tag">Tamil (Native)</span><span class="tag">English (Fluent)</span></div></div>
+      </div>
+    </section>
+
+    <section id="vd-edu">
+      <div class="sec-head"><span class="eyebrow">Education &amp; activities</span><h2>Background.</h2></div>
+      <div class="grid g2">
+        <div class="card"><h3 style="font-size:19px">B.E. Computer Science and Engineering</h3><p style="color:var(--muted);margin-top:6px">Sri Shakthi Institute of Engineering and Technology, Coimbatore</p><p class="vd-meta" style="margin-top:10px">2023 – Expected 2027 · CGPA 7.59 / 10</p>
+          <h3 style="font-size:16px;margin-top:22px">Higher Secondary Education (XII)</h3><p style="color:var(--muted);margin-top:4px">St. Aloysius Hr. Sec. School, Theni, Tamil Nadu</p><p class="vd-meta" style="margin-top:10px">2022 – 2023</p></div>
+        <div class="card"><h3 style="font-size:19px">Certifications &amp; Activities</h3>
+          <ul class="checks"><li>Full Stack Development, Arttifai Tech (May 2025)</li><li>Deloitte Data Analytics Virtual Experience, Forage (Sep 2025)</li><li>Participated in Smart India Hackathon (SIH) 2024</li><li>Student Coordinator, Illusion Club</li><li>Member, Rotaract District 3206, Coimbatore</li></ul></div>
+      </div>
+    </section>
+
+    <section id="vd-contact"><div data-contact></div></section>
+  </div>
+</div>
+
 <!-- ================= DEVELOPER ================= -->
 <div class="view" data-route="developer" hidden>
   <div class="dv-grid-bg"><div class="wrap">
@@ -840,6 +1033,7 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding-block: 40p
       <a href="#resume-ai" data-tab="ai">AI &amp; GenAI Developer</a>
       <a href="#resume-software" data-tab="software">Software Developer</a>
       <a href="#resume-uiux" data-tab="uiux">UI/UX Designer</a>
+      <a href="#resume-video" data-tab="video">Video Editor</a>
     </nav>
     <article class="sheet" id="sheet-ai" data-sheet="ai" hidden>
       <div class="rs-head">
@@ -914,6 +1108,28 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding-block: 40p
         </div>
       </div>
     </article>
+    <article class="sheet" id="sheet-video" data-sheet="video" hidden>
+      <div class="rs-head">
+        <div><h2>Pugazhenthi M</h2><p class="role">Video Editor | Visual Storyteller</p></div>
+        <div class="contact">Coimbatore, Tamil Nadu<br>pugazhenthi030506@gmail.com<br>+91 78249 75988<br>linkedin.com/in/pugal030506<br>github.com/pugal030506</div>
+      </div>
+      <div class="rs-cols">
+        <div class="rs-col">
+          <div><h2>Education</h2>
+            <div class="rs-item"><h3>B.E. Computer Science and Engineering</h3><p>Sri Shakthi Institute of Engineering and Technology, Coimbatore</p><p class="meta">2023–2027 · CGPA 7.59/10</p></div>
+            <div class="rs-item"><h3>Higher Secondary Education (HSC)</h3><p>St. Aloysius Hr. Sec. School, Theni, Tamil Nadu</p><p class="meta">2022–2023</p></div>
+          </div>
+          <div><h2>Skills</h2><p class="lbl">Video Editing Tools</p><div class="chips"><span>Adobe Premiere Pro</span><span>CapCut</span></div><p class="lbl">Editing Skills</p><div class="chips"><span>Cutting &amp; Trimming</span><span>Transitions</span><span>Basic Color Correction</span><span>Reels / Short-form Editing</span></div><p class="lbl">Visual Design</p><div class="chips"><span>Figma (Basic)</span><span>Wireframing</span><span>Mobile UI Layouts</span><span>User Flows</span><span>Visual Consistency</span></div><p class="lbl">Technical (supporting)</p><div class="chips"><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>SQL</span><span>Git</span></div><p class="lbl">Soft Skills</p><div class="chips"><span>Creativity</span><span>Communication</span><span>Team Collaboration</span><span>Attention to Detail</span><span>Problem Solving</span></div></div>
+          <div><h2>Interests</h2><div class="chips"><span>Visual Storytelling</span><span>Interaction Design</span><span>Mobile App Design</span></div></div>
+          <div><h2>Languages Known</h2><div class="chips"><span>Tamil: Native</span><span>English: Fluent</span></div></div>
+        </div>
+        <div class="rs-col">
+          <div><h2>Professional Summary</h2><p>Creative and detail-oriented Video Editor and Computer Science student (graduating 2027) with hands-on experience editing short-form content in Adobe Premiere Pro and CapCut, including cutting and trimming, transitions, basic colour correction, and Reels-style edits. Combines a visual design background (Figma, Flutter UI) with a strong interest in visual storytelling and attention to detail. Eager to join a content team, learn from feedback, and create polished, engaging videos.</p></div>
+          <div><h2>Creative &amp; Design Projects</h2><div class="rs-item"><h3>AI Career Companion &mdash; Figma Prototype</h3><p class="meta">Figma · <a href="https://www.figma.com/proto/QU4VBdQoVTmYSMmyVF5qJl/AI-Career-Companion?node-id=7-2&amp;t=ZGFRJv8Q5lAO7SML-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=7%3A2" target="_blank" rel="noopener">View prototype</a></p><ul><li>Designed a 14-screen desktop prototype for an AI career guidance product, covering landing, dashboard, resume analysis, learning roadmap, and more.</li><li>Defined a consistent color system (dark charcoal and emerald teal) with checked text contrast, and reused cards, buttons, and progress components across screens.</li></ul></div><div class="rs-item"><h3>Flutter Food Delivery App UI</h3><p class="meta">Flutter · Dart · Ongoing</p><ul><li>Designing a food ordering and delivery app UI for Android and iOS using Flutter.</li><li>Built key screens: Home, Food Details &amp; Add to Cart, and Login &amp; Registration.</li><li>Focused on clean layout, intuitive navigation, and visual consistency across screens.</li></ul></div></div>
+          <div><h2>Certifications &amp; Activities</h2><ul><li>Full Stack Development, Arttifai Tech (May 2025)</li><li>Deloitte Data Analytics Virtual Experience, Forage (Sep 2025)</li><li>Participated in Smart India Hackathon (SIH) 2024</li><li>Student Coordinator, Illusion Club</li><li>Member, Rotaract District 3206, Coimbatore</li></ul></div>
+        </div>
+      </div>
+    </article>
     <section id="rs-contact" style="padding-top:56px"><div data-contact></div></section>
   </div>
 </div>
@@ -924,7 +1140,7 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding-block: 40p
   <div class="wrap">
     <div class="foot">
       <div><a class="brand" href="#home"><span class="brand-mark">PM</span><span>Pugazhenthi M</span></a><p>AI &amp; GenAI Developer · Software Developer · UI/UX Designer</p></div>
-      <nav aria-label="Footer"><a href="#home">Home</a><a href="#uiux-video">UI/UX Design</a><a href="#developer">Developer</a><a href="#resume">Resume</a></nav>
+      <nav aria-label="Footer"><a href="#home">Home</a><a href="#uiux-video">UI/UX Design</a><a href="#developer">Developer</a><a href="#video-editor">Video Editing</a><a href="#resume">Resume</a></nav>
       <div class="social">
         <a href="https://linkedin.com/in/pugal030506" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i"><use href="#i-linkedin"/></svg></a>
         <a href="https://github.com/pugal030506" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i"><use href="#i-github"/></svg></a>
@@ -958,11 +1174,13 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding-block: 40p
     'uiux-video': { page: 'uiux', nav: 'uiux-video', title: 'UI/UX Design Portfolio | Pugazhenthi M' },
     'uiux-food-app': { page: 'uiux', nav: 'uiux-video', title: 'Food Delivery App Case Study | Pugazhenthi M' },
     'uiux-career-companion': { page: 'uiux', nav: 'uiux-video', title: 'AI Career Companion Case Study | Pugazhenthi M' },
+    'video-editor': { page: 'video', nav: 'video-editor', title: 'Video Editor Portfolio | Pugazhenthi M' },
     'developer': { page: 'dev', nav: 'developer', title: 'AI & Software Developer Portfolio | Pugazhenthi M' },
     'resume': { page: 'resume', nav: 'resume', view: 'resume', sheet: 'ai', title: 'Resumes | Pugazhenthi M' },
     'resume-ai': { page: 'resume', nav: 'resume', view: 'resume', sheet: 'ai', title: 'AI & GenAI Developer Resume | Pugazhenthi M' },
     'resume-software': { page: 'resume', nav: 'resume', view: 'resume', sheet: 'software', title: 'Software Developer Resume | Pugazhenthi M' },
-    'resume-uiux': { page: 'resume', nav: 'resume', view: 'resume', sheet: 'uiux', title: 'UI/UX Designer Resume | Pugazhenthi M' }
+    'resume-uiux': { page: 'resume', nav: 'resume', view: 'resume', sheet: 'uiux', title: 'UI/UX Designer Resume | Pugazhenthi M' },
+    'resume-video': { page: 'resume', nav: 'resume', view: 'resume', sheet: 'video', title: 'Video Editor Resume | Pugazhenthi M' }
   };
   var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
   var navAs = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
@@ -1005,6 +1223,49 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding-block: 40p
   document.addEventListener('error', function (e) { if (e.target && e.target.classList && e.target.classList.contains('food-screen-img')) swapShot(e.target); }, true);
   function checkShots() { document.querySelectorAll('img.food-screen-img').forEach(function (im) { if (im.complete && im.naturalWidth === 0) swapShot(im); }); }
   window.addEventListener('load', checkShots); setTimeout(checkShots, 1500);
+
+
+  /* ---------- Video showcase ----------
+     Edit this list to add real videos. For each item:
+       category: 'Reels' | 'Short-form Videos' | 'Creative Edits'
+       title:    name shown on the tile
+       note:     small text under the title (for example the tool used)
+       url:      link to the video (YouTube, Drive, Instagram...). Leave '' for a placeholder.
+       thumb:    optional thumbnail image address. Leave '' to use the colour tile. */
+  var VIDEOS = [
+    { category: 'Reels', title: 'Nature & Flowers — Demo', note: 'Different sample footage · nature visual', url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', thumb: 'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=900&q=85' },
+    { category: 'Reels', title: 'Big Buck Bunny — Demo', note: 'Different sample footage · animated short', url: 'https://www.w3schools.com/html/mov_bbb.mp4', thumb: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900&q=85' },
+    { category: 'Short-form Videos', title: 'Sintel Adventure — Demo', note: 'Sample trailer footage · short-form preview', url: 'https://media.w3.org/2010/05/sintel/trailer.mp4', thumb: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=85' },
+    { category: 'Short-form Videos', title: 'Big Buck Bunny — Demo', note: 'Sample trailer footage · energetic edit idea', url: 'https://media.w3.org/2010/05/bunny/trailer.mp4', thumb: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900&q=85' },
+    { category: 'Creative Edits', title: 'Movie Sample — Demo', note: 'Sample trailer footage · motion and pacing', url: 'https://media.w3.org/2010/05/video/movie_300.mp4', thumb: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900&q=85' },
+    { category: 'Creative Edits', title: 'Sintel Action — Demo', note: 'Sample trailer footage · action sequence', url: 'https://media.w3.org/2010/05/sintel/trailer.mp4', thumb: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=900&q=85' }
+  ];
+  var vdGrid = document.getElementById('vdGrid');
+  var TCS = ['00:00:15', '00:00:30', '00:00:45', '00:01:00', '00:00:20', '00:00:38'];
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : ''; }
+  if (vdGrid) {
+    VIDEOS.forEach(function (v, i) {
+      var link = safeUrl(v.url || '');
+      var el = document.createElement(link ? 'a' : 'button');
+      el.className = 'vd-tile'; el.setAttribute('data-cat', v.category);
+      if (link) { el.href = link; el.target = '_blank'; el.rel = 'noopener'; }
+      else { el.type = 'button'; el.setAttribute('data-toast', 'Demo clip link.'); }
+      var bgStyle = safeUrl(v.thumb || '') || /^data:image\//.test(v.thumb || '') ? ' style="background-image:url(\'' + v.thumb + '\')"' : '';
+      el.innerHTML = '<span class="bg vd-bg' + (i % 6) + '"' + bgStyle + '></span><span class="cat">' + esc(v.category) + '</span><span class="tc">' + TCS[i % 6] + '</span>' +
+        '<span class="play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></span><span class="cap">' + esc(v.title) + '<small>' + esc(v.note || '') + '</small></span>';
+      el.setAttribute('aria-label', (link ? 'Open video: ' : 'Placeholder video: ') + v.title);
+      vdGrid.appendChild(el);
+    });
+    var vdFilters = document.querySelectorAll('.vd-filter');
+    vdFilters.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f');
+        vdFilters.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        vdGrid.querySelectorAll('.vd-tile').forEach(function (t) { t.hidden = !(f === 'all' || t.getAttribute('data-cat') === f); });
+      });
+    });
+  }
 
   /* router */
   function route(force) {
